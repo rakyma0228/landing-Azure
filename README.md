@@ -139,22 +139,6 @@ To deploy the Azure AI Landing Zone with Terraform, follow the steps below:
 *   Modify settings in the file `/Landing_Zone/settings.connectivity.tf` based on your requirements.
 *   Authenticate to Azure using `az login`.
 
-  Example terraform.tfvars
-
-  ```
-connectivity_subscription = "adfc81b4-9732-4b10-88ad-07cf9a644863"
-management_subscription   = "afe15bcc-5275-4922-8181-217ee69e0e9b"
-identity_subscription     = "acbe85ef-65aa-4539-a13c-4476f32f9610"
-ai_lz_subscription        = "abc37ac5-188c-42aa-9b19-f5a7a62236a6"
-location                  = "eastus"
-email_security_contact    = "freddyayala@toto.com"
-log_retention_in_days     = 30
-management_resources_tags = {}
-scope_management_group    = "contoso corp"
-spoke_peerings =["/subscriptions/abc37ac5-188c-42aa-9b19-f5a7a62236a6/resourceGroups/rg-network/providers/Microsoft.Network/virtualNetworks/vnet-ai-lz"] #Update this after deploying Spoke and then redeploy LZ
-  ```
- - VERY IMPORTANT: In the file settings.connectivity.tf Near line 196 you need to change this parameter to match your target region:
-
 ```
 advanced = {
       custom_settings_by_resource_type = {
@@ -196,7 +180,6 @@ advanced = {
 
 ### 4. Deploy Azure Chat Web App and configure it
 
-* You can fork this web app: https://github.com/FreddyAyala/azurechat and then using a similar github action you can deploy your webapp to the app service, be aware that for deployment you may need to temporarily allow public access to your web app, you can do this in the network tab of the deployed app service.
 
 ```
   name: Build & deploy Next.js app to Azure Web App
@@ -348,9 +331,3 @@ This GitHub repository provides a foundation for your AI Landing Zone. However, 
 ## Contributions
 
 Contributions to this repository are welcome! Feel free to raise issues or submit pull requests for any improvements, bug fixes, or additional features that can benefit the community.
-
-## License
-
-This project is licensed under the [MIT License](link_to_license). You are free to use, modify, and distribute the code as per the terms of the license.
-
-Let's empower AI enthusiasts like you to revolutionize AI technology with Azure and Terraform. Share this repository with your network and join our community of innovators! 🌟 #AI #Azure #Terraform #CloudComputing #TechInnovation
